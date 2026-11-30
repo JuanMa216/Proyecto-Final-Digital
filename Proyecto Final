@@ -1,0 +1,145 @@
+\documentclass[12pt,oneside]{report}
+% -------------------------------------------------
+% PAQUETES Y CONFIGURACIÓN GENERAL
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{letterpaper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,fit}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{url}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black,
+    pdftitle={Sistema solar fotovoltaico residencial On-Grid con monitoreo digital},
+    pdfauthor={Juan Manuel Rojas Muñoz, Nohora Camila Cardozo Cardenas y Juan Pablo Prado Bedoya}
+}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.2}
+\setlist[itemize]{leftmargin=1.2cm}
+\setlist[enumerate]{leftmargin=1.2cm}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\COP}{\text{COP}}
+\newcommand{\kWh}{\text{kWh}}
+\newcommand{\Wh}{\text{Wh}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Sistema solar fotovoltaico residencial}
+\fancyhead[R]{Electrónica Digital}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14.5pt}
+
+\begin{document}
+
+% -------------------------------------------------
+% PORTADA
+% -------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\Large\textbf{UNIVERSIDAD TECNOLÓGICA DE PEREIRA}\par}
+    \vspace{0.5cm}
+    {\large Ingeniería de Sistemas y Ciencias Computacionales\par}
+    \vspace{2.5cm}
+    {\LARGE\bfseries SISTEMA SOLAR FOTOVOLTAICO RESIDENCIAL ON-GRID CON MONITOREO DIGITAL DEL CONSUMO Y LA GENERACIÓN ENERGÉTICA\par}
+    \vspace{1.5cm}
+    {\Large Proyecto de Electrónica Digital\par}
+    \vfill
+    \begin{flushleft}
+    \textbf{Integrantes:}
+    \begin{itemize}
+        \item Juan Manuel Rojas Muñoz
+        \item Nohora Camila Cardozo Cardenas
+        \item Juan Pablo Prado Bedoya
+    \end{itemize}
+    \textbf{Docente:} Ramiro Andrés Barrios Valencia
+    \end{flushleft}
+    \vfill
+    {\large Pereira, Risaralda\\2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% =================================================
+\chapter{Concepción de la idea}
+% =================================================
+
+\section{Concepto, necesidad y problema identificado}
+
+El consumo de energía eléctrica en las viviendas representa una necesidad permanente, debido al uso cotidiano de electrodomésticos, dispositivos electrónicos, sistemas de iluminación y otros equipos. Esta demanda energética depende de los hábitos de los habitantes, la cantidad de dispositivos utilizados y el tiempo de funcionamiento de cada uno.
+
+En este contexto, la energía solar fotovoltaica representa una alternativa para generar electricidad a partir de una fuente renovable y reducir la dependencia de la energía suministrada por la red convencional.
+
+El presente proyecto propone el diseño de un sistema solar fotovoltaico residencial conectado a la red eléctrica, conocido como sistema \textit{On-Grid}, dimensionado a partir del inventario de cargas de una vivienda ubicada en Pereira, Risaralda.
+
+Como complemento a la generación fotovoltaica, se plantea un subsistema de monitoreo digital basado en un microcontrolador ESP32. Este permitirá adquirir, procesar y visualizar información relacionada con el consumo eléctrico de la vivienda y la generación energética del sistema solar.
+
+La necesidad identificada consiste en aprovechar el recurso solar disponible para atender la demanda eléctrica residencial, utilizando herramientas de electrónica digital que faciliten el seguimiento de las variables energéticas.
+
+\subsection{Planteamiento del problema}
+
+La vivienda analizada depende del suministro de energía eléctrica de la red convencional. Aunque cuenta con un consumo habitual promedio de aproximadamente 100 kWh mensuales, el inventario de sus electrodomésticos permite identificar un escenario de consumo potencial más elevado.
+
+Esta diferencia evidencia la importancia de considerar tanto el comportamiento habitual como las condiciones de mayor demanda al diseñar una solución energética.
+
+Por otra parte, sin un sistema de monitoreo adecuado, resulta difícil observar de manera integrada el comportamiento del consumo residencial y la generación fotovoltaica.
+
+Por lo tanto, se plantea la siguiente pregunta:
+
+\begin{quote}
+\textbf{¿Cómo diseñar un sistema solar fotovoltaico residencial conectado a la red eléctrica, complementado con un sistema de monitoreo digital, que permita atender un escenario desfavorable de consumo y facilitar el seguimiento de la generación y el consumo energético de una vivienda en Pereira?}
+\end{quote}
+
+\section{Descripción detallada y contexto del proyecto}
+
+El proyecto contempla el diseño conceptual de una instalación solar fotovoltaica residencial conectada a la red eléctrica. Su dimensionamiento se realizará utilizando el inventario de 19 electrodomésticos de la vivienda, considerando que todos pueden funcionar durante los tiempos estimados en un mismo día.
+
+Este criterio representa un escenario desfavorable de consumo y permite establecer una capacidad de generación que responda a una condición exigente de utilización de los equipos.
+
+El sistema fotovoltaico estará compuesto principalmente por:
+\begin{itemize}
+    \item Cinco paneles solares bifaciales Luxen de 625 W.
+    \item Un inversor de conexión a red Growatt MIN 6000TL-X2.
+    \item Conductores eléctricos dimensionados para la instalación.
+    \item Protecciones eléctricas.
+    \item Medidor bidireccional.
+    \item Elementos y procedimientos necesarios para la conexión a la red.
+\end{itemize}
+
+La segunda parte del proyecto consiste en diseñar un sistema de monitoreo digital que permita observar variables energéticas. Para ello se propone utilizar un ESP32, un dispositivo de medición de energía eléctrica y una pantalla OLED.
+
+El monitoreo tendrá como finalidad presentar información del consumo eléctrico de la vivienda y consultar los datos de generación disponibles en el inversor. De esta manera, será posible comparar el comportamiento de ambos sistemas y facilitar el análisis del aprovechamiento de la energía solar.
+
+El proyecto se desarrolla para una vivienda ubicada en Pereira, Risaralda, donde se utiliza información de irradiación solar correspondiente al mes de menor disponibilidad energética identificado en el análisis inicial: abril, con aproximadamente 2,608 horas sol pico diarias.
+
+La propuesta comprende el análisis energético, el dimensionamiento fotovoltaico, la selección de componentes, el diseño conceptual del monitoreo digital y la evaluación económica. No contempla la construcción ni la instalación física de los equipos durante esta etapa.
+
+\end{document}
