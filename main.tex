@@ -215,4 +215,62 @@ El ESP32 es una plataforma adecuada para este tipo de aplicaciones porque incorp
 
 En el proyecto se propone utilizarlo como unidad de adquisición y procesamiento de datos, mientras que la información de generación será obtenida del inversor fotovoltaico, siempre que se confirme la compatibilidad de su interfaz de comunicación.
 
+\subsection{Antecedentes del proyecto}
+
+Como antecedente principal se toma el análisis desarrollado en la práctica \textbf{``Consumo Eléctrico Residencial, Inventario de Cargas, Energía Solar''}, correspondiente a la asignatura de Electricidad Industrial y Laboratorio.
+
+En dicha actividad se realizó un inventario de los electrodomésticos de una vivienda, se estimó su consumo energético, se consultó la disponibilidad del recurso solar en Pereira y se seleccionaron componentes para una instalación fotovoltaica residencial.
+
+El presente proyecto retoma ese análisis y lo complementa con una propuesta de monitoreo digital, ampliando su alcance hacia la integración de generación renovable y electrónica digital.
+
+\section{Solución tecnológica propuesta}
+
+Se propone diseñar un sistema solar fotovoltaico residencial conectado a la red eléctrica, dimensionado a partir de un escenario desfavorable de consumo, e incorporar un subsistema de monitoreo digital para observar las variables energéticas de la instalación.
+
+La solución se divide en dos subsistemas:
+
+\subsection{Subsistema principal: generación fotovoltaica}
+
+Su función es convertir la radiación solar en energía eléctrica y permitir su aprovechamiento en la vivienda.
+
+Está compuesto por:
+
+\begin{longtable}{p{3.2cm}p{4.3cm}p{7cm}}
+\toprule
+\textbf{Componente} & \textbf{Selección} & \textbf{Función}\\
+\midrule
+Módulos fotovoltaicos & 5 paneles Luxen bifaciales de 625 W & Captar la radiación solar y generar electricidad en corriente continua.\\
+Inversor & Growatt MIN 6000TL-X2 & Convertir corriente continua en corriente alterna compatible con la red.\\
+Cableado & Cable de cobre de 25 mm$^2$, selección preliminar & Transportar la energía eléctrica entre los elementos del sistema.\\
+Protecciones & Protecciones eléctricas DC y AC por definir & Proteger la instalación ante condiciones anormales de funcionamiento.\\
+Medidor & Medidor bidireccional & Registrar la energía importada y exportada a la red.\\
+Estructura & Sistema de montaje para módulos fotovoltaicos & Fijar los paneles a la superficie de instalación.\\
+\bottomrule
+\end{longtable}
+
+La selección definitiva de conductores, protecciones, estructura y equipos deberá verificarse mediante un diseño eléctrico detallado y las especificaciones de los fabricantes.
+
+\subsection{Subsistema complementario: monitoreo digital}
+
+Su función es obtener y presentar información del comportamiento energético de la vivienda y del sistema fotovoltaico.
+
+Se propone la siguiente selección:
+
+\begin{longtable}{p{5cm}p{9.5cm}}
+\toprule
+\textbf{Componente} & \textbf{Función}\\
+\midrule
+ESP32 & Procesar las mediciones y administrar el sistema de monitoreo.\\
+Medidor de energía PZEM-004T & Obtener variables eléctricas de corriente alterna, según su versión y configuración.\\
+Pantalla OLED & Presentar los datos de consumo y generación.\\
+Fuente regulada de 5 V & Alimentar los componentes electrónicos.\\
+Circuito de conexión y acondicionamiento & Facilitar la conexión segura y compatible de los dispositivos.\\
+Caja de montaje & Proteger los componentes electrónicos.\\
+\bottomrule
+\end{longtable}
+
+El PZEM-004T se plantea como alternativa para medir variables eléctricas del circuito de corriente alterna. La información de generación se consultará desde el inversor mediante una interfaz compatible, cuya disponibilidad deberá verificarse antes de una implementación.
+
+No se contempla el desarrollo de una aplicación móvil, almacenamiento en la nube ni control automático de electrodomésticos, debido a que no son necesarios para cumplir el objetivo principal de la propuesta.
+
 \end{document}
