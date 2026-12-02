@@ -273,4 +273,145 @@ El PZEM-004T se plantea como alternativa para medir variables eléctricas del ci
 
 No se contempla el desarrollo de una aplicación móvil, almacenamiento en la nube ni control automático de electrodomésticos, debido a que no son necesarios para cumplir el objetivo principal de la propuesta.
 
+
+\section{Análisis energético de la vivienda}
+
+\subsection{Inventario de cargas eléctricas}
+
+Se realizó un inventario de 19 electrodomésticos, registrando su potencia nominal y el tiempo estimado de funcionamiento diario.
+
+La energía consumida por cada equipo se calcula mediante:
+\[
+E=P\times t
+\]
+Donde:
+\begin{itemize}
+    \item $E$: energía consumida en Wh.
+    \item $P$: potencia nominal en W.
+    \item $t$: tiempo de funcionamiento en horas.
+\end{itemize}
+
+El inventario representa un escenario desfavorable, en el cual todos los electrodomésticos funcionan durante los tiempos establecidos en un mismo día.
+
+\small
+\begin{longtable}{p{3.4cm}C{1.6cm}C{1.8cm}C{1.7cm}C{2.1cm}}
+\caption{Inventario de cargas eléctricas}\\
+\toprule
+\textbf{Electrodoméstico} & \textbf{Potencia (W)} & \textbf{Tiempo (min/día)} & \textbf{Tiempo (h/día)} & \textbf{Energía (Wh/día)}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Electrodoméstico} & \textbf{Potencia (W)} & \textbf{Tiempo (min/día)} & \textbf{Tiempo (h/día)} & \textbf{Energía (Wh/día)}\\
+\midrule
+\endhead
+Cargador 3 & 9 & 45 & 0,75 & 6,75\\
+Cargador 2 & 20 & 45 & 0,75 & 15,00\\
+Cargador 1 & 30 & 45 & 0,75 & 22,50\\
+Cargador PC & 85 & 120 & 2,00 & 170,00\\
+Bombillos & 50 & 380 & 6,33 & 316,67\\
+Exprimidor & 20 & 20 & 0,33 & 6,67\\
+Licuadora 2 & 240 & 15 & 0,25 & 60,00\\
+Televisor 1 & 80 & 60 & 1,00 & 80,00\\
+Procesadora de alimentos & 350 & 15 & 0,25 & 87,50\\
+Sanduchera & 700 & 10 & 0,17 & 116,67\\
+Monitor & 30 & 240 & 4,00 & 120,00\\
+Tostadora & 780 & 10 & 0,17 & 130,00\\
+Licuadora 1 & 600 & 15 & 0,25 & 150,00\\
+Televisor 2 & 80 & 120 & 2,00 & 160,00\\
+Equipo de sonido & 250 & 60 & 1,00 & 250,00\\
+Plancha & 1200 & 15 & 0,25 & 300,00\\
+Air Fryer & 1700 & 25 & 0,42 & 708,33\\
+Lavadora & 1000 & 45 & 0,75 & 750,00\\
+Nevera & 150 & 420 & 7,00 & 1050,00\\
+\midrule
+\textbf{Total} & & & & \textbf{5475,85}\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\textit{Nota: los tiempos y valores de energía se presentan redondeados en algunas filas. Para los cálculos se utiliza la suma de energía de los datos originales.}
+
+La energía total estimada para el escenario desfavorable es:
+\[
+E_{\text{diario}}=\sum_{i=1}^{19}E_i
+\]
+\[
+\boxed{E_{\text{diario}}=5475,85\text{ Wh/día}}
+\]
+
+Convertimos a kilovatios-hora:
+\[
+E_{\text{diario}}=\frac{5475,85}{1000}
+\]
+\[
+\boxed{E_{\text{diario}}=5,47585\text{ kWh/día}}
+\]
+
+Para un periodo de 30 días:
+\[
+E_{\text{mensual}}=5,47585\times30
+\]
+\[
+\boxed{E_{\text{mensual}}=164,28\text{ kWh/mes}}
+\]
+
+Este será el consumo principal utilizado para el dimensionamiento del sistema fotovoltaico.
+
+\subsection{Consumo habitual de la vivienda}
+
+Adicionalmente, se dispone de información histórica de facturación que indica un consumo promedio de aproximadamente 100 kWh mensuales.
+
+El consumo diario habitual se estima mediante:
+\[
+E_{\text{habitual}}=\frac{100}{30}
+\]
+\[
+\boxed{E_{\text{habitual}}=3,33\text{ kWh/día}}
+\]
+
+Este valor se utilizará como referencia para comparar el escenario desfavorable con el comportamiento habitual de la vivienda.
+
+Los dos valores tienen propósitos diferentes:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{p{2.5cm}p{2.5cm}p{2.7cm}Y}
+\toprule
+\textbf{Escenario} & \textbf{Consumo diario} & \textbf{Consumo mensual} & \textbf{Aplicación}\\
+\midrule
+Desfavorable & 5,48 kWh & 164,28 kWh & Dimensionamiento principal.\\
+Habitual & 3,33 kWh & 100 kWh & Comparación y evaluación del consumo real.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La diferencia se explica porque el inventario considera la utilización simultánea de todos los equipos durante los tiempos estimados, mientras que la factura representa el consumo promedio registrado en condiciones normales de funcionamiento.
+
+\section{Recurso solar disponible}
+
+Para el dimensionamiento se utiliza la información de irradiación solar consultada para Pereira, Risaralda.
+
+Se identifica abril como el mes de menor disponibilidad energética dentro del análisis realizado.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.9\textwidth}{Y X}
+\toprule
+\textbf{Parámetro} & \textbf{Valor}\\
+\midrule
+Ubicación & Pereira, Risaralda\\
+Mes crítico identificado & Abril\\
+Irradiación diaria & 2,608 kWh/m$^2$/día\\
+Horas sol pico (HSP) & 2,608 h/día\\
+Factor global de rendimiento adoptado & 0,70\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las horas sol pico representan el equivalente de horas durante las cuales la irradiancia solar sería de 1000 W/m$^2$ para producir la misma energía diaria recibida.
+
+El factor de rendimiento de 0,70 se adopta para considerar pérdidas globales del sistema, como las asociadas a temperatura, conversión, cableado, suciedad y otras condiciones de operación.
+
+Este factor es una hipótesis de diseño y deberá verificarse en una evaluación técnica más detallada.
+
 \end{document}
