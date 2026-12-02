@@ -414,4 +414,61 @@ El factor de rendimiento de 0,70 se adopta para considerar pérdidas globales de
 
 Este factor es una hipótesis de diseño y deberá verificarse en una evaluación técnica más detallada.
 
+\section{Dimensionamiento del sistema fotovoltaico}
+
+\subsection{Selección del panel solar}
+
+Se selecciona el módulo fotovoltaico Luxen bifacial de 625 W.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.85\textwidth}{Y X}
+\toprule
+\textbf{Característica} & \textbf{Valor de referencia}\\
+\midrule
+Marca & Luxen\\
+Potencia máxima & 625 W\\
+Tensión de circuito abierto ($V_{oc}$) & 49,5 V\\
+Tensión en máxima potencia ($V_{mp}$) & 41,5 V\\
+Corriente de cortocircuito ($I_{sc}$) & 15,98 A\\
+Corriente en máxima potencia ($I_{mp}$) & 15,06 A\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los valores deberán confirmarse con la ficha técnica exacta del módulo adquirido.
+
+\subsection{Cálculo del número de paneles}
+
+Se utiliza la siguiente expresión:
+\[
+N=\frac{E_{\text{diario}}}{HSP\times F\times P_{\text{panel}}}
+\]
+Donde:
+\begin{itemize}
+    \item $N$: número de paneles.
+    \item $E_{\text{diario}}$: consumo energético diario en Wh.
+    \item $HSP$: horas sol pico.
+    \item $F$: factor global de rendimiento.
+    \item $P_{\text{panel}}$: potencia nominal del panel en W.
+\end{itemize}
+
+Sustituyendo:
+\[
+N=\frac{5475,85}{2,608\times0,70\times625}
+\]
+\[
+N=\frac{5475,85}{1141}
+\]
+\[
+N\approx4,80
+\]
+
+Como no es posible instalar una fracción de panel, se aproxima al siguiente número entero:
+\[
+\boxed{N=5\text{ paneles}}
+\]
+
+Por lo tanto, se seleccionan cinco módulos fotovoltaicos de 625 W.
+
 \end{document}
