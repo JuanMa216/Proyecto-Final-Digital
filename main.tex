@@ -163,7 +163,7 @@ Es importante aclarar que el impacto ambiental real dependerá de la energía so
 
 \subsection{Impacto social}
 
-El proyecto busca demostrar cómo una vivienda puede incorporar tecnologías de generación renovable y electrónica digital para mejorar el seguimiento de su consumo energético.
+El proyecto busca demostrar cómo una vivienda, de tres integrantes puede incorporar tecnologías de generación renovable y electrónica digital para mejorar el seguimiento de su consumo energético.
 
 Entre sus posibles beneficios sociales se encuentran:
 \begin{itemize}
@@ -324,38 +324,55 @@ Air Fryer & 1700 & 25 & 0,42 & 708,33\\
 Lavadora & 1000 & 45 & 0,75 & 750,00\\
 Nevera & 150 & 420 & 7,00 & 1050,00\\
 \midrule
-\textbf{Total} & & & & \textbf{5475,85}\\
+\textbf{Total} & & & & \textbf{4500,09} \\
 \bottomrule
 \end{longtable}
 \normalsize
 
-\textit{Nota: los tiempos y valores de energía se presentan redondeados en algunas filas. Para los cálculos se utiliza la suma de energía de los datos originales.}
+\textit{Nota: los tiempos y valores de energía
+se presentan redondeados en algunas filas.
+Para los cálculos posteriores se utiliza la
+suma de los valores de energía presentados
+en el inventario de cargas.}
 
-La energía total estimada para el escenario desfavorable es:
+La energía total estimada para el escenario
+desfavorable es:
+
 \[
-E_{\text{diario}}=\sum_{i=1}^{19}E_i
+E_{diario} = \sum_{i=1}^{19} E_i
 \]
+
 \[
-\boxed{E_{\text{diario}}=5475,85\text{ Wh/día}}
+E_{diario} = 4500{,}09 \ \text{Wh/día}
 \]
 
 Convertimos a kilovatios-hora:
+
 \[
-E_{\text{diario}}=\frac{5475,85}{1000}
+E_{diario} = \frac{4500{,}09}{1000}
 \]
+
 \[
-\boxed{E_{\text{diario}}=5,47585\text{ kWh/día}}
+E_{diario} = 4{,}50009 \ \text{kWh/día}
 \]
 
 Para un periodo de 30 días:
+
 \[
-E_{\text{mensual}}=5,47585\times30
-\]
-\[
-\boxed{E_{\text{mensual}}=164,28\text{ kWh/mes}}
+E_{mensual} = 4{,}50009 \times 30
 \]
 
-Este será el consumo principal utilizado para el dimensionamiento del sistema fotovoltaico.
+\[
+E_{mensual} = 135{,}0027 \ \text{kWh/mes}
+\]
+
+\[
+E_{mensual} \approx 135{,}00 \ \text{kWh/mes}
+\]
+
+Este será el consumo principal utilizado
+para el dimensionamiento del sistema
+fotovoltaico.
 
 \subsection{Consumo habitual de la vivienda}
 
@@ -980,5 +997,23 @@ Retrasos en el desarrollo académico & Media & Medio & Definir responsables, ent
 \end{tikzpicture}
 \caption{Mapa conceptual del sistema propuesto.}
 \end{figure}
+
+\subsection{Potencia instalada}
+
+La potencia total del sistema se calcula mediante:
+\[
+P_{\text{instalada}}=N\times P_{\text{panel}}
+\]
+\[
+P_{\text{instalada}}=5\times625
+\]
+\[
+\boxed{P_{\text{instalada}}=3125\text{ Wp}}
+\]
+
+La instalación tendrá una potencia fotovoltaica nominal de:
+\[
+\boxed{P_{\text{instalada}}=3,125\text{ kWp}}
+\]
 
 \end{document}
