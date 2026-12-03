@@ -526,5 +526,125 @@ Como no es posible instalar una fracción de panel, se aproxima al siguiente nú
 \]
 
 Por lo tanto, se seleccionan cinco módulos fotovoltaicos de 625 W.
+\subsection{Potencia instalada}
+
+La potencia total del sistema se calcula mediante:
+\[
+P_{\text{instalada}}=N\times P_{\text{panel}}
+\]
+\[
+P_{\text{instalada}}=5\times625
+\]
+\[
+\boxed{P_{\text{instalada}}=3125\text{ Wp}}
+\]
+
+La instalación tendrá una potencia fotovoltaica nominal de:
+\[
+\boxed{P_{\text{instalada}}=3,125\text{ kWp}}
+\]
+
+\subsection{Generación energética estimada}
+
+La energía diaria estimada se calcula mediante:
+\[
+E_{\text{generada}}=N\times P_{\text{panel}}\times HSP\times F
+\]
+Sustituyendo:
+\[
+E_{\text{generada}}=5\times625\times2,608\times0,70
+\]
+\[
+\boxed{E_{\text{generada}}=5705\text{ Wh/día}}
+\]
+
+En kilovatios-hora:
+\[
+E_{\text{generada}}=5,705\text{ kWh/día}
+\]
+
+La generación mensual estimada para 30 días será:
+\[
+E_{\text{mensual}}=5,705\times30
+\]
+\[
+\boxed{E_{\text{mensual}}=171,15\text{ kWh/mes}}
+\]
+
+Este resultado representa una estimación de energía generada bajo las condiciones de irradiación y rendimiento adoptadas, no una medición real de producción.
+
+\section{Selección del inversor}
+
+Se conserva el inversor Growatt MIN 6000TL-X2 como equipo seleccionado en el análisis inicial.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.85\textwidth}{Y X}
+\toprule
+\textbf{Característica} & \textbf{Valor de referencia}\\
+\midrule
+Fabricante & Growatt\\
+Modelo & MIN 6000TL-X2\\
+Potencia nominal de salida AC & 6000 W\\
+Tensión máxima de entrada DC & 550 V\\
+Potencia máxima fotovoltaica recomendada & 9000 W\\
+Seguidores MPPT & 2\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los datos deben verificarse contra la ficha técnica de la variante exacta del equipo.
+
+La función del inversor es convertir la corriente continua generada por los paneles en corriente alterna compatible con la instalación residencial y la red eléctrica.
+
+\subsection{Configuración preliminar de los módulos}
+
+Se plantea inicialmente una conexión en serie de los cinco paneles.
+
+La tensión de circuito abierto del conjunto será:
+\[
+V_{oc,\text{total}}=5\times49,5
+\]
+\[
+\boxed{V_{oc,\text{total}}=247,5\text{ V}}
+\]
+
+La tensión de máxima potencia será:
+\[
+V_{mp,\text{total}}=5\times41,5
+\]
+\[
+\boxed{V_{mp,\text{total}}=207,5\text{ V}}
+\]
+
+En una conexión en serie, la corriente del conjunto corresponde a la corriente de un módulo, mientras que las tensiones se suman.
+
+Esta configuración es preliminar. Antes de una instalación real se debe verificar:
+\begin{itemize}
+    \item El rango de tensión MPPT del inversor.
+    \item La tensión de arranque.
+    \item La corriente máxima permitida por entrada.
+    \item La tensión de circuito abierto corregida para la temperatura mínima de diseño.
+    \item La compatibilidad entre el número de módulos y la configuración de los MPPT.
+\end{itemize}
+
+\subsection{Consideración sobre la potencia del inversor}
+
+La potencia nominal del inversor es de 6 kW, mientras que la potencia fotovoltaica instalada será de 3,125 kWp.
+
+La relación entre ambas potencias es:
+\[
+R=\frac{3,125}{6}
+\]
+\[
+R\approx0,52
+\]
+
+Esto indica que el inversor tiene una potencia nominal considerablemente superior a la potencia instalada de los paneles.
+
+Se conserva este equipo por corresponder a la selección inicial del proyecto. Sin embargo, su conveniencia económica y técnica deberá revisarse, ya que un inversor de menor potencia podría resultar más proporcional al arreglo fotovoltaico.
+
+Por tanto, la selección se considera preliminar y no una demostración de dimensionamiento óptimo.
+
 
 \end{document}
