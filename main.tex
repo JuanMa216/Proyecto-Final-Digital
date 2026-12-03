@@ -981,4 +981,148 @@ Retrasos en el desarrollo académico & Media & Medio & Definir responsables, ent
 \caption{Mapa conceptual del sistema propuesto.}
 \end{figure}
 
+
+\section{Objetivos del proyecto}
+
+\subsection{Objetivo general}
+
+Diseñar una propuesta de sistema solar fotovoltaico residencial conectado a la red eléctrica, complementado con un subsistema de monitoreo digital que permita analizar el consumo y la generación de energía eléctrica en una vivienda de Pereira, Risaralda.
+
+\subsection{Objetivos específicos}
+
+\begin{enumerate}
+    \item Analizar el consumo energético residencial mediante un inventario de cargas eléctricas y registros históricos de facturación.
+    \item Dimensionar un sistema fotovoltaico On-Grid considerando la radiación solar disponible en Pereira y un escenario desfavorable de consumo.
+    \item Seleccionar los módulos fotovoltaicos, inversor, conductores y elementos de protección necesarios para la instalación.
+    \item Diseñar conceptualmente un subsistema de monitoreo basado en ESP32 para la adquisición, procesamiento y visualización de variables energéticas.
+    \item Estimar el presupuesto y evaluar la viabilidad técnica y económica de la propuesta.
+\end{enumerate}
+
+\section{Plan de Trabajo Detallado (PTD)}
+
+Se propone desarrollar el proyecto durante seis semanas, distribuyendo las actividades entre los integrantes del equipo.
+
+Las horas indicadas corresponden a una planificación académica estimada y deberán ajustarse a la disponibilidad real del grupo.
+
+\begin{longtable}{C{1cm}p{4.2cm}p{3.8cm}p{2.3cm}C{1.6cm}}
+\toprule
+\textbf{Semana} & \textbf{Actividad} & \textbf{Producto o entregable} & \textbf{Responsable} & \textbf{Horas estimadas}\\
+\midrule
+1 & Identificación del problema y revisión de antecedentes. & Planteamiento del problema y justificación. & Integrante 1 y 2 & 4 h\\
+1 & Organización del inventario de cargas. & Tabla de consumo energético. & Integrante 1 & 3 h\\
+2 & Consulta de irradiación y análisis energético. & Cálculos de dimensionamiento. & Integrante 1 y 2 & 5 h\\
+2 & Selección preliminar de paneles e inversor. & Fichas y cuadro de componentes. & Integrante 2 & 4 h\\
+3 & Análisis de conductores, protecciones y conexión. & Diseño eléctrico conceptual. & Integrante 2 & 5 h\\
+3 & Selección de componentes del monitoreo. & Lista de materiales electrónicos. & Integrante 3 & 4 h\\
+4 & Diseño de arquitectura del ESP32. & Diagrama de bloques y flujo. & Integrante 3 & 5 h\\
+5 & Elaboración del presupuesto. & Presupuesto consolidado. & Integrante 1 y 2 & 4 h\\
+5 & Desarrollo de CANVAS, DOFA y riesgos. & Herramientas de conceptualización. & Todo el equipo & 4 h\\
+6 & Integración del documento técnico. & Informe final. & Todo el equipo & 5 h\\
+\bottomrule
+\end{longtable}
+
+\textbf{Nota:} la distribución por integrante es provisional. Se debe reemplazar por los nombres reales del equipo y ajustar las horas de acuerdo con el trabajo efectivamente realizado.
+
+\subsection{Cronograma por semanas}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.9\textwidth}{Y C{1cm} C{1cm} C{1cm}}
+\toprule
+\textbf{Actividad} & \textbf{S1} & \textbf{S2} & \textbf{S3}\\
+\midrule
+Identificación del problema & X & &\\
+Inventario de cargas & X & &\\
+Análisis de irradiación & X & &\\
+Dimensionamiento fotovoltaico & X & X &\\
+Selección de componentes & & X &\\
+Presupuesto & & & X\\
+CANVAS, DOFA y riesgos & & & X\\
+Elaboración del documento & X & X & X\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Presupuesto del proyecto}
+
+\subsection{Presupuesto del sistema fotovoltaico}
+
+Los valores corresponden a los precios de referencia utilizados en el análisis inicial.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{Y C{1.5cm} C{3cm} C{3cm}}
+\toprule
+\textbf{Componente} & \textbf{Cantidad} & \textbf{Valor unitario} & \textbf{Valor total}\\
+\midrule
+Panel Luxen bifacial 625 W & 5 & \$340.000 & \$1.700.000\\
+Inversor Growatt MIN 6000TL-X2 & 1 & \$2.230.769 & \$2.230.769\\
+Cable de cobre de 25 mm$^2$ & 40 m & \$10.000 & \$400.000\\
+\midrule
+\textbf{Subtotal} & & & \textbf{\$4.330.769}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Costos adicionales}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.8\textwidth}{Y X}
+\toprule
+\textbf{Concepto} & \textbf{Valor estimado}\\
+\midrule
+Medidor bidireccional & \$1.000.000\\
+Protecciones eléctricas & \$500.000\\
+Certificación y requisitos RETIE & \$1.500.000\\
+Trámites de conexión & \$500.000\\
+\midrule
+\textbf{Subtotal} & \textbf{\$3.500.000}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Presupuesto del monitoreo digital}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{Y C{1.7cm} C{2.7cm} C{2.7cm}}
+\toprule
+\textbf{Componente} & \textbf{Cantidad} & \textbf{Valor unitario} & \textbf{Valor total}\\
+\midrule
+ESP32 & 1 & \$35.000 & \$35.000\\
+Medidor PZEM-004T & 1 & \$65.000 & \$65.000\\
+Pantalla OLED & 1 & \$25.000 & \$25.000\\
+Fuente regulada de 5 V & 1 & \$20.000 & \$20.000\\
+Protoboard y cables & 1 conjunto & \$25.000 & \$25.000\\
+Caja de montaje & 1 & \$25.000 & \$25.000\\
+\midrule
+\textbf{Subtotal} & & & \textbf{\$195.000}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Estos valores son estimaciones de planeación y no cotizaciones comerciales verificadas. El presupuesto del monitoreo deberá actualizarse de acuerdo con la versión de los componentes y la disponibilidad del mercado.
+
+\subsection{Presupuesto consolidado}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.85\textwidth}{Y X}
+\toprule
+\textbf{Subsistema} & \textbf{Costo}\\
+\midrule
+Sistema fotovoltaico y conexión & \$7.830.769\\
+Monitoreo digital & \$195.000\\
+\midrule
+\textbf{Inversión total estimada} & \textbf{\$8.025.769 COP}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El presupuesto no incluye de manera desglosada posibles costos de mano de obra, estructura de montaje, transporte, ingeniería, adecuaciones del techo, puesta a tierra, canalizaciones y otros trabajos necesarios para una instalación real.
+
+Por lo tanto, la inversión definitiva podría ser superior a la estimación presentada.
+
+
 \end{document}
