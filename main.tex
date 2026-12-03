@@ -705,4 +705,280 @@ Bajo las condiciones estimadas, la generación mensual sería ligeramente superi
 
 Sin embargo, esta diferencia no representa necesariamente la energía exportada a la red. Para determinar los excedentes reales es necesario conocer los perfiles horarios de generación y consumo, debido a que la vivienda puede consumir energía durante la noche y generar excedentes durante el día.
 
+\section{Diseño conceptual del monitoreo digital}
+
+\subsection{Objetivo del subsistema}
+
+Diseñar un sistema electrónico basado en ESP32 que permita adquirir, procesar y visualizar información relacionada con el consumo eléctrico de la vivienda y la generación del sistema fotovoltaico.
+
+\subsection{Componentes}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.9\textwidth}{p{5cm}Y}
+\toprule
+\textbf{Componente} & \textbf{Descripción}\\
+\midrule
+ESP32 & Microcontrolador principal.\\
+PZEM-004T & Medidor electrónico de variables eléctricas en corriente alterna.\\
+Pantalla OLED & Visualización de información.\\
+Fuente regulada de 5 V & Alimentación del circuito.\\
+Cables y conexiones & Interconexión de los componentes.\\
+Caja de montaje & Protección física del sistema.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El PZEM-004T se propone como una alternativa de medición del consumo eléctrico. La versión exacta del módulo y su interfaz de comunicación deberán seleccionarse de acuerdo con los requerimientos del diseño.
+
+\subsection{Funcionamiento}
+
+El sistema de monitoreo tendrá el siguiente funcionamiento:
+\begin{enumerate}
+    \item El medidor electrónico obtiene las variables eléctricas del circuito residencial.
+    \item El ESP32 recibe la información mediante una interfaz de comunicación compatible.
+    \item El microcontrolador procesa los datos y calcula o actualiza las variables energéticas.
+    \item El sistema consulta los datos de generación suministrados por el inversor, mediante la interfaz de comunicación que se confirme para el equipo seleccionado.
+    \item La pantalla OLED presenta la información de consumo y generación.
+\end{enumerate}
+
+Las variables que se pretende visualizar son:
+\begin{itemize}
+    \item Tensión eléctrica.
+    \item Corriente.
+    \item Potencia.
+    \item Energía consumida.
+    \item Energía generada.
+    \item Diferencia energética estimada.
+\end{itemize}
+
+La disponibilidad de cada variable dependerá de los sensores y de la interfaz de comunicación seleccionada.
+
+\subsection{Arquitectura del sistema}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.15cm and 1.8cm,
+    block/.style={draw, rounded corners, align=center, minimum width=3.1cm, minimum height=0.9cm},
+    arrow/.style={-{Latex}, thick}
+]
+\node[block] (pv) {Sistema fotovoltaico\\Paneles solares};
+\node[block, below=of pv] (inv) {Inversor\\Growatt 6000TL-X2};
+\node[block, below=of inv] (grid) {Red / vivienda};
+\node[block, below left=1.1cm and 1.4cm of grid] (gen) {Datos del inversor\\(Generación)};
+\node[block, below right=1.1cm and 1.4cm of grid] (pzem) {Medidor PZEM\\(Consumo AC)};
+\node[block, below=2.2cm of grid] (esp) {ESP32\\Procesamiento y comparación};
+\node[block, below=of esp] (oled) {Pantalla OLED\\Consumo -- Generación -- Energía};
+
+\draw[arrow] (pv) -- node[right]{Corriente DC} (inv);
+\draw[arrow] (inv) -- node[right]{Corriente AC} (grid);
+\draw[arrow] (grid) -- (gen);
+\draw[arrow] (grid) -- (pzem);
+\draw[arrow] (gen) |- (esp);
+\draw[arrow] (pzem) |- (esp);
+\draw[arrow] (esp) -- (oled);
+\end{tikzpicture}
+\caption{Arquitectura conceptual del sistema de monitoreo.}
+\end{figure}
+
+Este esquema representa la arquitectura conceptual. La conexión entre el inversor y el ESP32 depende de la interfaz de comunicación y del accesorio compatible con el modelo seleccionado.
+
+\subsection{Diseño del software}
+
+El software del ESP32 se organizará en las siguientes etapas:
+
+\textbf{Etapa 1. Inicialización}
+\begin{itemize}
+    \item Configurar el microcontrolador.
+    \item Inicializar la pantalla OLED.
+    \item Configurar la comunicación con el medidor.
+    \item Preparar la interfaz de comunicación con el inversor, si está disponible.
+\end{itemize}
+
+\textbf{Etapa 2. Adquisición de datos}
+\begin{itemize}
+    \item Leer tensión.
+    \item Leer corriente.
+    \item Obtener potencia.
+    \item Obtener energía acumulada.
+    \item Consultar la generación del inversor.
+\end{itemize}
+
+\textbf{Etapa 3. Procesamiento}
+\begin{itemize}
+    \item Validar las mediciones.
+    \item Actualizar las variables.
+    \item Comparar consumo y generación.
+    \item Calcular diferencias energéticas.
+\end{itemize}
+
+\textbf{Etapa 4. Visualización}
+\begin{itemize}
+    \item Mostrar las mediciones en la pantalla.
+    \item Actualizar la información periódicamente.
+    \item Indicar cuando no se disponga de datos de algún dispositivo.
+\end{itemize}
+
+\subsection{Diagrama de flujo del software}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.75cm,
+    process/.style={draw, rounded corners, align=center, minimum width=4.2cm, minimum height=0.75cm},
+    decision/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt},
+    term/.style={draw, ellipse, align=center, minimum width=2.4cm},
+    arrow/.style={-{Latex}, thick}
+]
+\node[term] (start) {INICIO};
+\node[process, below=of start] (init) {Inicializar ESP32};
+\node[process, below=of init] (comm) {Inicializar pantalla y comunicaciones};
+\node[process, below=of comm] (read) {Leer medidor PZEM};
+\node[process, below=of read] (query) {Consultar generación del inversor};
+\node[decision, below=1cm of query] (valid) {¿Datos\\disponibles?};
+\node[process, below left=1cm and 2.0cm of valid] (error) {Mostrar error o dato ausente};
+\node[process, below right=1cm and 2.0cm of valid] (proc) {Procesar datos};
+\node[process, below=1.3cm of proc] (compare) {Comparar energía};
+\node[process, below=2.0cm of valid] (oled) {Actualizar OLED};
+\node[process, below=of oled] (repeat) {Repetir ciclo};
+
+\draw[arrow] (start) -- (init);
+\draw[arrow] (init) -- (comm);
+\draw[arrow] (comm) -- (read);
+\draw[arrow] (read) -- (query);
+\draw[arrow] (query) -- (valid);
+\draw[arrow] (valid) -- node[above left]{No} (error);
+\draw[arrow] (valid) -- node[above right]{Sí} (proc);
+\draw[arrow] (proc) -- (compare);
+\draw[arrow] (error) |- (oled);
+\draw[arrow] (compare) |- (oled);
+\draw[arrow] (oled) -- (repeat);
+\draw[arrow] (repeat.west) -- ++(-4.0,0) |- (read.west);
+\end{tikzpicture}
+\caption{Diagrama de flujo conceptual del software.}
+\end{figure}
+
+\section{Herramientas de conceptualización}
+
+\subsection{Lienzo CANVAS}
+
+\begin{longtable}{p{4cm}p{10cm}}
+\toprule
+\textbf{Elemento} & \textbf{Descripción}\\
+\midrule
+Propuesta de valor & Diseño de una solución residencial que integra generación solar y monitoreo digital del consumo energético.\\
+Segmento de usuarios & Viviendas residenciales interesadas en generación fotovoltaica y seguimiento energético.\\
+Necesidad identificada & Dependencia de la red eléctrica y falta de información integrada sobre consumo y generación.\\
+Solución & Sistema fotovoltaico On-Grid con monitoreo basado en ESP32.\\
+Recursos clave & Paneles solares, inversor, medidor de energía, ESP32, pantalla OLED y herramientas de diseño.\\
+Actividades clave & Análisis energético, dimensionamiento, selección de componentes, diseño electrónico y evaluación económica.\\
+Aliados clave & Proveedores de equipos fotovoltaicos, fabricantes de componentes electrónicos y empresa distribuidora de energía.\\
+Costos & Equipos fotovoltaicos, instalación, protecciones, conexión a red y sistema de monitoreo.\\
+Beneficios esperados & Generación de energía renovable, seguimiento energético y formación tecnológica.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Análisis DOFA}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{Y Y}
+\toprule
+\textbf{Fortalezas} & \textbf{Oportunidades}\\
+\midrule
+Utiliza un inventario de cargas de una vivienda real. & Crecimiento del interés por las energías renovables.\\
+Integra generación fotovoltaica y electrónica digital. & Posibilidad de ampliar el monitoreo en futuras versiones.\\
+Utiliza componentes comerciales disponibles. & Aplicación del diseño en otras viviendas residenciales.\\
+Considera un escenario desfavorable de consumo. & Desarrollo de proyectos académicos de generación distribuida.\\
+\midrule
+\textbf{Debilidades} & \textbf{Amenazas}\\
+\midrule
+La propuesta no incluye implementación física. & Variaciones en el precio de los equipos.\\
+El diseño depende de información técnica de fabricantes. & Cambios en las condiciones regulatorias de conexión.\\
+La comunicación con el inversor debe verificarse. & Variaciones en la irradiación solar y condiciones climáticas.\\
+El análisis económico es preliminar. & Costos adicionales de instalación y conexión.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Árbol del problema}
+
+\textbf{Problema central:}
+
+Limitada integración entre la generación de energía solar residencial y el seguimiento digital del consumo eléctrico.
+
+\textbf{Causas:}
+\begin{itemize}
+    \item Dependencia del suministro eléctrico convencional.
+    \item Ausencia de generación fotovoltaica propia.
+    \item Falta de seguimiento integrado de variables energéticas.
+    \item Desconocimiento de la relación entre consumo y generación.
+\end{itemize}
+
+\textbf{Consecuencias:}
+\begin{itemize}
+    \item Menor aprovechamiento del recurso solar disponible.
+    \item Dependencia de la energía suministrada por la red.
+    \item Dificultad para identificar periodos de mayor consumo.
+    \item Menor disponibilidad de información para tomar decisiones energéticas.
+\end{itemize}
+
+\textbf{Solución propuesta:}
+
+Diseñar un sistema fotovoltaico residencial On-Grid acompañado de un subsistema de monitoreo digital basado en ESP32.
+
+\subsection{Gestión del riesgo}
+
+\begin{longtable}{p{4.2cm}p{2cm}p{1.6cm}p{6.2cm}}
+\toprule
+\textbf{Riesgo} & \textbf{Probabilidad} & \textbf{Impacto} & \textbf{Medida preventiva}\\
+\midrule
+Incompatibilidad entre paneles e inversor & Media & Alto & Revisar fichas técnicas y parámetros eléctricos antes de la selección definitiva.\\
+Dimensionamiento incorrecto del cableado & Media & Alto & Verificar corriente admisible, caída de tensión y método de instalación.\\
+Variaciones de irradiación solar & Alta & Medio & Utilizar el mes crítico como referencia y reconocer las limitaciones de la estimación.\\
+Falta de comunicación con el inversor & Media & Medio & Verificar protocolos y accesorios compatibles antes de implementar el monitoreo.\\
+Errores en las mediciones & Media & Medio & Considerar calibración, validación y comparación con instrumentos de referencia.\\
+Sobrecostos de instalación & Media & Alto & Solicitar cotizaciones y contemplar costos adicionales.\\
+Riesgos eléctricos durante una futura instalación & Baja & Muy alto & Exigir diseño, protecciones y ejecución por personal competente.\\
+Retrasos en el desarrollo académico & Media & Medio & Definir responsables, entregables y fechas de revisión.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Mapa conceptual}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.2cm,
+    block/.style={draw, rounded corners, align=center, text width=3.1cm, minimum height=0.75cm},
+    arrow/.style={-{Latex}, thick}
+]
+\node[block] (root) {SISTEMA SOLAR FOTOVOLTAICO};
+\node[block, below left=of root] (gen) {GENERACIÓN FOTOVOLTAICA};
+\node[block, below right=of root] (mon) {MONITOREO DIGITAL};
+\node[block, below=of gen] (pan) {Paneles solares};
+\node[block, below=of pan] (inv) {Inversor};
+\node[block, below=of inv] (red) {Red eléctrica};
+\node[block, below=of mon] (esp) {ESP32};
+\node[block, below=of esp] (med) {Medidor};
+\node[block, below=of med] (proc) {Procesamiento};
+\node[block, below=2.0cm of root] (vis) {VISUALIZACIÓN DE VARIABLES ENERGÉTICAS};
+\node[block, below=of vis] (anal) {ANÁLISIS DEL CONSUMO Y LA GENERACIÓN};
+
+\draw[arrow] (root) -- (gen);
+\draw[arrow] (root) -- (mon);
+\draw[arrow] (gen) -- (pan);
+\draw[arrow] (pan) -- (inv);
+\draw[arrow] (inv) -- (red);
+\draw[arrow] (mon) -- (esp);
+\draw[arrow] (esp) -- (med);
+\draw[arrow] (med) -- (proc);
+\draw[arrow] (red) |- (vis);
+\draw[arrow] (proc) |- (vis);
+\draw[arrow] (vis) -- (anal);
+\end{tikzpicture}
+\caption{Mapa conceptual del sistema propuesto.}
+\end{figure}
+
 \end{document}
