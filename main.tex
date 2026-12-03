@@ -645,6 +645,64 @@ Esto indica que el inversor tiene una potencia nominal considerablemente superio
 Se conserva este equipo por corresponder a la selección inicial del proyecto. Sin embargo, su conveniencia económica y técnica deberá revisarse, ya que un inversor de menor potencia podría resultar más proporcional al arreglo fotovoltaico.
 
 Por tanto, la selección se considera preliminar y no una demostración de dimensionamiento óptimo.
+\section{Dimensionamiento preliminar del cableado}
 
+En el análisis inicial se seleccionó un conductor de cobre de 25 mm$^2$.
+
+Los datos de referencia son:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.85\textwidth}{Y X}
+\toprule
+\textbf{Parámetro} & \textbf{Valor}\\
+\midrule
+Material & Cobre\\
+Sección seleccionada preliminarmente & 25 mm$^2$\\
+Longitud considerada & 20 m\\
+Longitud total presupuestada & 40 m\\
+Caída de tensión objetivo inicial & 3\%\\
+Corriente de cortocircuito del módulo & 15,98 A\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Se debe distinguir entre la longitud de un recorrido y la longitud total de los conductores de ida y retorno.
+
+El cálculo definitivo debe considerar la topología del circuito, tensión de operación, corriente de diseño, temperatura, método de instalación, agrupamiento de conductores y caída de tensión permitida.
+
+La selección de 25 mm$^2$ se conserva como referencia presupuestal, pero no se considera una sección certificada hasta completar las verificaciones de ampacidad y caída de tensión.
+
+\section{Balance energético}
+
+Se comparan los valores mensuales de consumo y generación para el escenario desfavorable.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.8\textwidth}{Y X}
+\toprule
+\textbf{Parámetro} & \textbf{Energía mensual}\\
+\midrule
+Consumo desfavorable & 164,28 kWh\\
+Generación estimada & 171,15 kWh\\
+Diferencia teórica & 6,87 kWh\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La diferencia se calcula mediante:
+\[
+E_{\text{diferencia}}=E_{\text{generada}}-E_{\text{consumida}}
+\]
+\[
+E_{\text{diferencia}}=171,15-164,28
+\]
+\[
+\boxed{E_{\text{diferencia}}=6,87\text{ kWh/mes}}
+\]
+
+Bajo las condiciones estimadas, la generación mensual sería ligeramente superior al consumo mensual del escenario desfavorable.
+
+Sin embargo, esta diferencia no representa necesariamente la energía exportada a la red. Para determinar los excedentes reales es necesario conocer los perfiles horarios de generación y consumo, debido a que la vivienda puede consumir energía durante la noche y generar excedentes durante el día.
 
 \end{document}
