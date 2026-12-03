@@ -460,35 +460,87 @@ Los valores deberán confirmarse con la ficha técnica exacta del módulo adquir
 \subsection{Cálculo del número de paneles}
 
 Se utiliza la siguiente expresión:
+
 \[
-N=\frac{E_{\text{diario}}}{HSP\times F\times P_{\text{panel}}}
+N = \frac{E_{diario}}{HSP \times F \times P_{panel}}
 \]
+
 Donde:
+
 \begin{itemize}
     \item $N$: número de paneles.
-    \item $E_{\text{diario}}$: consumo energético diario en Wh.
+    \item $E_{diario}$: consumo energético diario en Wh.
     \item $HSP$: horas sol pico.
     \item $F$: factor global de rendimiento.
-    \item $P_{\text{panel}}$: potencia nominal del panel en W.
+    \item $P_{panel}$: potencia nominal del panel en W.
 \end{itemize}
 
 Sustituyendo:
+
 \[
-N=\frac{5475,85}{2,608\times0,70\times625}
+N = \frac{4500{,}09}
+{2{,}608 \times 0{,}70 \times 625}
 \]
+
 \[
-N=\frac{5475,85}{1141}
+N = \frac{4500{,}09}{1141}
 \]
+
 \[
-N\approx4,80
+N \approx 3{,}94
 \]
 
 Como no es posible instalar una fracción de panel, se aproxima al siguiente número entero:
+
 \[
-\boxed{N=5\text{ paneles}}
+N_{\text{mínimo}} = 4 \ \text{paneles}
 \]
 
-Por lo tanto, se seleccionan cinco módulos fotovoltaicos de 625 W.
+La generación mensual estimada utilizando cuatro módulos fotovoltaicos sería:
+
+\[
+E_{4} = 4 \times 625 \times 2{,}608
+\times 0{,}70 \times 30
+\]
+
+\[
+E_{4} = 136920 \ \text{Wh/mes}
+\]
+
+\[
+E_{4} = 136{,}92 \ \text{kWh/mes}
+\]
+
+Al comparar este resultado con el consumo
+mensual del escenario desfavorable, se obtiene
+una diferencia energética de:
+
+\[
+E_{\text{diferencia}} = 136{,}92 - 135{,}00
+\]
+
+\[
+E_{\text{diferencia}} = 1{,}92 \ \text{kWh/mes}
+\]
+
+Aunque cuatro módulos permiten cubrir teóricamente el consumo energético mensual estimado, el margen disponible es reducido. Con cuatro paneles se obtiene un margen energético muy pequeño. 
+Con cinco se dispone de una capacidad adicional que podría ser útil frente a aumentos del consumo o reducciones de la generación.
+Esto no garantiza que siempre se cubra la demanda, pero constituye una decisión de diseño conservadora.
+
+Por esta razón, se selecciona un módulo fotovoltaico adicional para disponer de un mayor margen energético ante posibles
+incrementos en el consumo residencial y variaciones en las condiciones de generación
+solar.
+
+Por lo tanto:
+
+\[
+N_{\text{seleccionado}} = 5 \ \text{paneles}
+\]
+
+De esta manera, se seleccionan cinco módulos
+fotovoltaicos de 625 W para el sistema
+propuesto.
+
 \section{Dimensionamiento del sistema fotovoltaico}
 
 \subsection{Selección del panel solar}
