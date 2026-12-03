@@ -163,7 +163,7 @@ Es importante aclarar que el impacto ambiental real dependerá de la energía so
 
 \subsection{Impacto social}
 
-El proyecto busca demostrar cómo una vivienda, de tres integrantes puede incorporar tecnologías de generación renovable y electrónica digital para mejorar el seguimiento de su consumo energético.
+El proyecto busca demostrar cómo una vivienda puede incorporar tecnologías de generación renovable y electrónica digital para mejorar el seguimiento de su consumo energético.
 
 Entre sus posibles beneficios sociales se encuentran:
 \begin{itemize}
@@ -324,55 +324,38 @@ Air Fryer & 1700 & 25 & 0,42 & 708,33\\
 Lavadora & 1000 & 45 & 0,75 & 750,00\\
 Nevera & 150 & 420 & 7,00 & 1050,00\\
 \midrule
-\textbf{Total} & & & & \textbf{4500,09} \\
+\textbf{Total} & & & & \textbf{5475,85}\\
 \bottomrule
 \end{longtable}
 \normalsize
 
-\textit{Nota: los tiempos y valores de energía
-se presentan redondeados en algunas filas.
-Para los cálculos posteriores se utiliza la
-suma de los valores de energía presentados
-en el inventario de cargas.}
+\textit{Nota: los tiempos y valores de energía se presentan redondeados en algunas filas. Para los cálculos se utiliza la suma de energía de los datos originales.}
 
-La energía total estimada para el escenario
-desfavorable es:
-
+La energía total estimada para el escenario desfavorable es:
 \[
-E_{diario} = \sum_{i=1}^{19} E_i
+E_{\text{diario}}=\sum_{i=1}^{19}E_i
 \]
-
 \[
-E_{diario} = 4500{,}09 \ \text{Wh/día}
+\boxed{E_{\text{diario}}=5475,85\text{ Wh/día}}
 \]
 
 Convertimos a kilovatios-hora:
-
 \[
-E_{diario} = \frac{4500{,}09}{1000}
+E_{\text{diario}}=\frac{5475,85}{1000}
 \]
-
 \[
-E_{diario} = 4{,}50009 \ \text{kWh/día}
+\boxed{E_{\text{diario}}=5,47585\text{ kWh/día}}
 \]
 
 Para un periodo de 30 días:
-
 \[
-E_{mensual} = 4{,}50009 \times 30
+E_{\text{mensual}}=5,47585\times30
+\]
+\[
+\boxed{E_{\text{mensual}}=164,28\text{ kWh/mes}}
 \]
 
-\[
-E_{mensual} = 135{,}0027 \ \text{kWh/mes}
-\]
-
-\[
-E_{mensual} \approx 135{,}00 \ \text{kWh/mes}
-\]
-
-Este será el consumo principal utilizado
-para el dimensionamiento del sistema
-fotovoltaico.
+Este será el consumo principal utilizado para el dimensionamiento del sistema fotovoltaico.
 
 \subsection{Consumo habitual de la vivienda}
 
@@ -396,15 +379,13 @@ Los dos valores tienen propósitos diferentes:
 \toprule
 \textbf{Escenario} & \textbf{Consumo diario} & \textbf{Consumo mensual} & \textbf{Aplicación}\\
 \midrule
-Desfavorable & 4,50 kWh & 135,00 kWh & Dimensionamiento principal.\\
+Desfavorable & 5,48 kWh & 164,28 kWh & Dimensionamiento principal.\\
 Habitual & 3,33 kWh & 100 kWh & Comparación y evaluación del consumo real.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-La diferencia se explica porque el inventario considera la utilización de todos los equipos
-durante los tiempos estimados en un mismo día, mientras que la factura representa el consumo
-promedio registrado en condiciones normales de funcionamiento.
+La diferencia se explica porque el inventario considera la utilización simultánea de todos los equipos durante los tiempos estimados, mientras que la factura representa el consumo promedio registrado en condiciones normales de funcionamiento.
 
 \section{Recurso solar disponible}
 
@@ -460,87 +441,35 @@ Los valores deberán confirmarse con la ficha técnica exacta del módulo adquir
 \subsection{Cálculo del número de paneles}
 
 Se utiliza la siguiente expresión:
-
 \[
-N = \frac{E_{diario}}{HSP \times F \times P_{panel}}
+N=\frac{E_{\text{diario}}}{HSP\times F\times P_{\text{panel}}}
 \]
-
 Donde:
-
 \begin{itemize}
     \item $N$: número de paneles.
-    \item $E_{diario}$: consumo energético diario en Wh.
+    \item $E_{\text{diario}}$: consumo energético diario en Wh.
     \item $HSP$: horas sol pico.
     \item $F$: factor global de rendimiento.
-    \item $P_{panel}$: potencia nominal del panel en W.
+    \item $P_{\text{panel}}$: potencia nominal del panel en W.
 \end{itemize}
 
 Sustituyendo:
-
 \[
-N = \frac{4500{,}09}
-{2{,}608 \times 0{,}70 \times 625}
+N=\frac{5475,85}{2,608\times0,70\times625}
 \]
-
 \[
-N = \frac{4500{,}09}{1141}
+N=\frac{5475,85}{1141}
 \]
-
 \[
-N \approx 3{,}94
+N\approx4,80
 \]
 
 Como no es posible instalar una fracción de panel, se aproxima al siguiente número entero:
-
 \[
-N_{\text{mínimo}} = 4 \ \text{paneles}
+\boxed{N=5\text{ paneles}}
 \]
 
-La generación mensual estimada utilizando cuatro módulos fotovoltaicos sería:
-
-\[
-E_{4} = 4 \times 625 \times 2{,}608
-\times 0{,}70 \times 30
-\]
-
-\[
-E_{4} = 136920 \ \text{Wh/mes}
-\]
-
-\[
-E_{4} = 136{,}92 \ \text{kWh/mes}
-\]
-
-Al comparar este resultado con el consumo
-mensual del escenario desfavorable, se obtiene
-una diferencia energética de:
-
-\[
-E_{\text{diferencia}} = 136{,}92 - 135{,}00
-\]
-
-\[
-E_{\text{diferencia}} = 1{,}92 \ \text{kWh/mes}
-\]
-
-Aunque cuatro módulos permiten cubrir teóricamente el consumo energético mensual estimado, el margen disponible es reducido. Con cuatro paneles se obtiene un margen energético muy pequeño. 
-Con cinco se dispone de una capacidad adicional que podría ser útil frente a aumentos del consumo o reducciones de la generación.
-Esto no garantiza que siempre se cubra la demanda, pero constituye una decisión de diseño conservadora.
-
-Por esta razón, se selecciona un módulo fotovoltaico adicional para disponer de un mayor margen energético ante posibles
-incrementos en el consumo residencial y variaciones en las condiciones de generación
-solar.
-
-Por lo tanto:
-
-\[
-N_{\text{seleccionado}} = 5 \ \text{paneles}
-\]
-
-De esta manera, se seleccionan cinco módulos
-fotovoltaicos de 625 W para el sistema
-propuesto.
-
+Por lo tanto, se seleccionan cinco módulos fotovoltaicos de 625 W.
 \section{Dimensionamiento del sistema fotovoltaico}
 
 \subsection{Selección del panel solar}
@@ -746,65 +675,35 @@ La selección de 25 mm$^2$ se conserva como referencia presupuestal, pero no se 
 
 \section{Balance energético}
 
-Se comparan los valores mensuales de consumo
-y generación para el escenario desfavorable.
+Se comparan los valores mensuales de consumo y generación para el escenario desfavorable.
 
-\begin{center}
-\begin{tabular}{lc}
-\hline
-\textbf{Parámetro} & \textbf{Energía mensual} \\
-\hline
-Consumo desfavorable & 135,00 kWh \\
-Generación estimada & 171,15 kWh \\
-Diferencia teórica & 36,15 kWh \\
-\hline
-\end{tabular}
-\end{center}
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.8\textwidth}{Y X}
+\toprule
+\textbf{Parámetro} & \textbf{Energía mensual}\\
+\midrule
+Consumo desfavorable & 164,28 kWh\\
+Generación estimada & 171,15 kWh\\
+Diferencia teórica & 6,87 kWh\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 La diferencia se calcula mediante:
-
 \[
-E_{diferencia} = E_{generada} - E_{consumida}
+E_{\text{diferencia}}=E_{\text{generada}}-E_{\text{consumida}}
+\]
+\[
+E_{\text{diferencia}}=171,15-164,28
+\]
+\[
+\boxed{E_{\text{diferencia}}=6,87\text{ kWh/mes}}
 \]
 
-\[
-E_{diferencia} = 171{,}15 - 135{,}00
-\]
+Bajo las condiciones estimadas, la generación mensual sería ligeramente superior al consumo mensual del escenario desfavorable.
 
-\[
-E_{diferencia} = 36{,}15 \ \text{kWh/mes}
-\]
-
-Adicionalmente, se calcula el margen energético
-respecto al consumo del escenario desfavorable:
-
-\[
-M = \frac{E_{generada}-E_{consumida}}
-{E_{consumida}} \times 100
-\]
-
-\[
-M = \frac{171{,}15-135{,}00}
-{135{,}00} \times 100
-\]
-
-\[
-M \approx 26{,}78\%
-\]
-
-Bajo las condiciones estimadas, la generación
-mensual sería aproximadamente un 26,78\%
-superior al consumo mensual del escenario
-desfavorable. Este margen permite justificar la selección
-de cinco módulos fotovoltaicos, en lugar del
-mínimo de cuatro obtenido mediante el cálculo
-de dimensionamiento. Sin embargo, esta diferencia no representa
-necesariamente la energía exportada a la red.
-Para determinar los excedentes reales es
-necesario conocer los perfiles horarios de
-generación y consumo, debido a que la vivienda
-puede consumir energía durante la noche y
-generar excedentes durante el día.
+Sin embargo, esta diferencia no representa necesariamente la energía exportada a la red. Para determinar los excedentes reales es necesario conocer los perfiles horarios de generación y consumo, debido a que la vivienda puede consumir energía durante la noche y generar excedentes durante el día.
 
 \section{Diseño conceptual del monitoreo digital}
 
@@ -1081,23 +980,5 @@ Retrasos en el desarrollo académico & Media & Medio & Definir responsables, ent
 \end{tikzpicture}
 \caption{Mapa conceptual del sistema propuesto.}
 \end{figure}
-
-\subsection{Potencia instalada}
-
-La potencia total del sistema se calcula mediante:
-\[
-P_{\text{instalada}}=N\times P_{\text{panel}}
-\]
-\[
-P_{\text{instalada}}=5\times625
-\]
-\[
-\boxed{P_{\text{instalada}}=3125\text{ Wp}}
-\]
-
-La instalación tendrá una potencia fotovoltaica nominal de:
-\[
-\boxed{P_{\text{instalada}}=3,125\text{ kWp}}
-\]
 
 \end{document}
