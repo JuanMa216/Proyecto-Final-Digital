@@ -746,35 +746,65 @@ La selección de 25 mm$^2$ se conserva como referencia presupuestal, pero no se 
 
 \section{Balance energético}
 
-Se comparan los valores mensuales de consumo y generación para el escenario desfavorable.
+Se comparan los valores mensuales de consumo
+y generación para el escenario desfavorable.
 
-\begin{table}[H]
-\centering
-\begin{tabularx}{0.8\textwidth}{Y X}
-\toprule
-\textbf{Parámetro} & \textbf{Energía mensual}\\
-\midrule
-Consumo desfavorable & 164,28 kWh\\
-Generación estimada & 171,15 kWh\\
-Diferencia teórica & 6,87 kWh\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\begin{center}
+\begin{tabular}{lc}
+\hline
+\textbf{Parámetro} & \textbf{Energía mensual} \\
+\hline
+Consumo desfavorable & 135,00 kWh \\
+Generación estimada & 171,15 kWh \\
+Diferencia teórica & 36,15 kWh \\
+\hline
+\end{tabular}
+\end{center}
 
 La diferencia se calcula mediante:
+
 \[
-E_{\text{diferencia}}=E_{\text{generada}}-E_{\text{consumida}}
-\]
-\[
-E_{\text{diferencia}}=171,15-164,28
-\]
-\[
-\boxed{E_{\text{diferencia}}=6,87\text{ kWh/mes}}
+E_{diferencia} = E_{generada} - E_{consumida}
 \]
 
-Bajo las condiciones estimadas, la generación mensual sería ligeramente superior al consumo mensual del escenario desfavorable.
+\[
+E_{diferencia} = 171{,}15 - 135{,}00
+\]
 
-Sin embargo, esta diferencia no representa necesariamente la energía exportada a la red. Para determinar los excedentes reales es necesario conocer los perfiles horarios de generación y consumo, debido a que la vivienda puede consumir energía durante la noche y generar excedentes durante el día.
+\[
+E_{diferencia} = 36{,}15 \ \text{kWh/mes}
+\]
+
+Adicionalmente, se calcula el margen energético
+respecto al consumo del escenario desfavorable:
+
+\[
+M = \frac{E_{generada}-E_{consumida}}
+{E_{consumida}} \times 100
+\]
+
+\[
+M = \frac{171{,}15-135{,}00}
+{135{,}00} \times 100
+\]
+
+\[
+M \approx 26{,}78\%
+\]
+
+Bajo las condiciones estimadas, la generación
+mensual sería aproximadamente un 26,78\%
+superior al consumo mensual del escenario
+desfavorable. Este margen permite justificar la selección
+de cinco módulos fotovoltaicos, en lugar del
+mínimo de cuatro obtenido mediante el cálculo
+de dimensionamiento. Sin embargo, esta diferencia no representa
+necesariamente la energía exportada a la red.
+Para determinar los excedentes reales es
+necesario conocer los perfiles horarios de
+generación y consumo, debido a que la vivienda
+puede consumir energía durante la noche y
+generar excedentes durante el día.
 
 \section{Diseño conceptual del monitoreo digital}
 
