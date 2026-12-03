@@ -1124,5 +1124,103 @@ El presupuesto no incluye de manera desglosada posibles costos de mano de obra, 
 
 Por lo tanto, la inversión definitiva podría ser superior a la estimación presentada.
 
+\section{Evaluación económica}
 
+La evaluación económica busca estimar la relación entre la inversión inicial, la energía generada y el posible ahorro asociado al aprovechamiento de la energía solar.
+
+Se utilizan los siguientes datos de referencia:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{Y X}
+\toprule
+\textbf{Parámetro} & \textbf{Valor}\\
+\midrule
+Inversión total estimada & \$8.025.769 COP\\
+Consumo habitual promedio & 100 kWh/mes\\
+Consumo desfavorable & 164,28 kWh/mes\\
+Generación estimada & 171,15 kWh/mes\\
+Tarifa de energía de referencia & \$831,155 COP/kWh\\
+Valor de reconocimiento de excedentes utilizado en la práctica & \$301,30 COP/kWh\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Escenario desfavorable}
+
+En este escenario se compara la generación estimada con el consumo utilizado para dimensionar el sistema.
+\[
+E_{\text{diferencia}}=171,15-164,28
+\]
+\[
+E_{\text{diferencia}}=6,87\text{ kWh/mes}
+\]
+
+Esta diferencia representa un excedente energético teórico mensual bajo las condiciones adoptadas.
+
+Si se valorara toda esa diferencia al precio de referencia de \$301,30 COP/kWh:
+\[
+I_m=6,87\times301,30
+\]
+\[
+I_m\approx \$2.070\text{ COP/mes}
+\]
+
+Este valor es únicamente ilustrativo. No representa un ingreso garantizado, porque la energía exportada real depende del perfil horario de consumo, la generación efectiva y las condiciones de compensación aplicables.
+
+\subsection{Escenario habitual}
+
+Con un consumo promedio de 100 kWh mensuales:
+\[
+E_{\text{diferencia}}=171,15-100
+\]
+\[
+E_{\text{diferencia}}=71,15\text{ kWh/mes}
+\]
+
+La diferencia es un balance mensual simplificado y no debe interpretarse directamente como energía exportada.
+
+\subsection{Ahorro potencial por consumo habitual}
+
+Si se supone, de manera idealizada, que los 100 kWh mensuales de consumo habitual son sustituidos por energía fotovoltaica, el ahorro mensual teórico sería:
+\[
+A_m=100\times831,155
+\]
+\[
+\boxed{A_m=\$83.115,50\text{ COP/mes}}
+\]
+
+El ahorro anual teórico sería:
+\[
+A_a=83.115,50\times12
+\]
+\[
+\boxed{A_a=\$997.386\text{ COP/año}}
+\]
+
+Este cálculo supone que cada kWh autoconsumido evita un costo equivalente a la tarifa indicada. En una evaluación definitiva se debe utilizar el componente tarifario realmente evitable y considerar los cargos que no desaparecen con la autogeneración.
+
+\subsection{Consideraciones sobre el periodo de recuperación}
+
+No se establece un periodo de recuperación definitivo debido a que todavía se requiere determinar:
+\begin{itemize}
+    \item La proporción real de energía autoconsumida.
+    \item La energía efectivamente exportada.
+    \item El valor aplicable a la compensación de excedentes.
+    \item Los costos de operación y mantenimiento.
+    \item Los costos completos de instalación y conexión.
+    \item La proporción de la factura que realmente se evita al autoconsumir energía.
+\end{itemize}
+
+Como referencia, si se dividiera la inversión total entre el ahorro anual teórico del escenario habitual, sin incluir ingresos por excedentes:
+\[
+T=\frac{8.025.769}{997.386}
+\]
+\[
+T\approx8,05\text{ años}
+\]
+
+Este resultado es un indicador simplificado, no un periodo de recuperación financiero definitivo. Supone un ahorro anual constante y no incorpora costos de mantenimiento, degradación de los paneles, financiación, variaciones tarifarias ni diferencias entre generación y consumo horarios.
+
+Para obtener una evaluación económica rigurosa será necesario modelar la energía autoconsumida y exportada, así como las reglas de liquidación aplicables a la instalación.
 \end{document}
