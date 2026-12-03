@@ -1223,4 +1223,152 @@ T\approx8,05\text{ años}
 Este resultado es un indicador simplificado, no un periodo de recuperación financiero definitivo. Supone un ahorro anual constante y no incorpora costos de mantenimiento, degradación de los paneles, financiación, variaciones tarifarias ni diferencias entre generación y consumo horarios.
 
 Para obtener una evaluación económica rigurosa será necesario modelar la energía autoconsumida y exportada, así como las reglas de liquidación aplicables a la instalación.
+% =================================================
+\chapter{Prototipado y arquitectura de la solución}
+% =================================================
+
+\section{Alcance del prototipado}
+
+El proyecto corresponde a una propuesta de diseño tecnológico y no contempla la construcción de un prototipo físico durante esta etapa.
+
+Por esta razón, el prototipado se aborda mediante la definición conceptual de la arquitectura del sistema, la selección de componentes, la descripción de las conexiones y el diseño del funcionamiento del software.
+
+Este enfoque permite establecer cómo se integrarán los elementos principales y cuáles serían los procedimientos necesarios para una futura implementación.
+
+\section{Arquitectura general de hardware}
+
+La arquitectura de hardware se divide en dos partes.
+
+\subsection{Hardware del sistema fotovoltaico}
+
+Está compuesto por:
+\begin{itemize}
+    \item Cinco módulos fotovoltaicos.
+    \item Un inversor de conexión a red.
+    \item Conductores eléctricos.
+    \item Protecciones.
+    \item Medidor bidireccional.
+    \item Estructura de soporte.
+\end{itemize}
+
+La energía generada por los paneles se entrega al inversor en corriente continua. Posteriormente, el inversor convierte esta energía en corriente alterna para su aprovechamiento en la instalación residencial y su interacción con la red eléctrica.
+
+\subsection{Hardware del monitoreo digital}
+
+Está compuesto por:
+\begin{itemize}
+    \item ESP32.
+    \item Medidor electrónico PZEM-004T.
+    \item Pantalla OLED.
+    \item Fuente regulada.
+    \item Elementos de conexión.
+    \item Interfaz de comunicación con el inversor, por definir.
+\end{itemize}
+
+El ESP32 será el encargado de procesar la información y actualizar la pantalla.
+
+\section{Arquitectura general de software}
+
+El software se organizará en módulos funcionales:
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.85\textwidth}{p{3.5cm}Y}
+\toprule
+\textbf{Módulo} & \textbf{Responsabilidad}\\
+\midrule
+Inicialización & Configurar el ESP32 y los periféricos.\\
+Adquisición & Obtener las mediciones del medidor de energía.\\
+Comunicación & Consultar la información disponible del inversor.\\
+Procesamiento & Calcular y comparar las variables energéticas.\\
+Visualización & Actualizar los datos en la pantalla OLED.\\
+Diagnóstico & Identificar errores de comunicación o datos no disponibles.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Variables del sistema}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{0.85\textwidth}{p{4cm}p{2cm}Y}
+\toprule
+\textbf{Variable} & \textbf{Unidad} & \textbf{Fuente}\\
+\midrule
+Tensión AC & V & Medidor de energía\\
+Corriente AC & A & Medidor de energía\\
+Potencia AC & W & Medidor de energía\\
+Energía consumida & kWh & Medidor de energía\\
+Potencia fotovoltaica & W & Inversor\\
+Energía generada & kWh & Inversor\\
+Diferencia energética & kWh & Cálculo del ESP32\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La disponibilidad de estas variables dependerá de las capacidades del medidor y del inversor seleccionados.
+
+\section{Funcionamiento esperado}
+
+Una vez implementado, el sistema deberá:
+\begin{enumerate}
+    \item Iniciar los dispositivos electrónicos.
+    \item Obtener las mediciones de consumo.
+    \item Consultar los datos de generación del inversor.
+    \item Procesar las variables.
+    \item Actualizar la pantalla.
+    \item Repetir el proceso periódicamente.
+\end{enumerate}
+
+La pantalla podrá presentar una interfaz sencilla como la siguiente:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[draw, rounded corners, fill=black!3, inner sep=12pt, align=left, font=\ttfamily]
+{------------------------\\
+\hspace{1.1cm}MONITOREO SOLAR\\
+------------------------\\
+Consumo:\hspace{1cm}0.00 kWh\\
+Generación:\hspace{0.45cm}0.00 kWh\\
+Potencia:\hspace{1.1cm}0.00 W\\
+Diferencia:\hspace{0.6cm}0.00 kWh\\
+------------------------};
+\end{tikzpicture}
+\caption{Ejemplo ilustrativo de la interfaz de monitoreo.}
+\end{figure}
+
+Los valores anteriores son ilustrativos y no corresponden a mediciones reales.
+
+\section{Consideraciones de seguridad}
+
+La implementación de un sistema fotovoltaico residencial requiere precauciones especiales debido a la presencia de tensiones y corrientes eléctricas potencialmente peligrosas.
+
+Por lo tanto:
+\begin{itemize}
+    \item Las conexiones de corriente alterna deben ser realizadas por personal competente.
+    \item Se deben utilizar protecciones adecuadas para los circuitos DC y AC.
+    \item El sistema debe disponer de puesta a tierra conforme al diseño aplicable.
+    \item Los módulos y el inversor deben instalarse siguiendo las instrucciones de sus fabricantes.
+    \item El medidor electrónico debe instalarse de acuerdo con sus especificaciones.
+    \item El ESP32 no debe conectarse directamente a tensiones de red.
+    \item La instalación debe cumplir los requisitos técnicos y reglamentarios aplicables en Colombia, incluido el RETIE y los procedimientos de conexión correspondientes.
+\end{itemize}
+
+\section{Validación futura del diseño}
+
+Aunque no se construirá un prototipo físico en esta etapa, se proponen las siguientes pruebas para una futura implementación:
+
+\begin{longtable}{p{3.2cm}p{3.5cm}p{7.3cm}}
+\toprule
+\textbf{Prueba} & \textbf{Objetivo} & \textbf{Resultado esperado}\\
+\midrule
+Inicialización del ESP32 & Verificar el arranque del sistema. & El microcontrolador inicia correctamente.\\
+Lectura del medidor & Comprobar la adquisición de datos. & Se obtienen variables eléctricas válidas.\\
+Comunicación con el inversor & Verificar la consulta de generación. & Se reciben datos de generación.\\
+Visualización OLED & Comprobar la presentación de información. & Los datos aparecen correctamente.\\
+Comparación energética & Evaluar los cálculos del sistema. & Se obtiene una diferencia coherente con los datos de entrada.\\
+Operación continua & Revisar estabilidad del sistema. & No se presentan interrupciones o errores persistentes.\\
+\bottomrule
+\end{longtable}
 \end{document}
